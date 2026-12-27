@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لیون ادیت | Lioon Edit - مرجع تخصصی ادیت بازی‌های فوتبالی</title>
+    
+    <!-- فونت فارسی مدرن و گیمینگ (Vazirmatn) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    
+    <!-- آیکون‌های FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* تعریف فونت ای فوتبال ارسالی کاربر */
+        @font-face {
+            font-family: 'eFootball';
+            src: url('efootball.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --bg-dark: #07090e;
+            --bg-card: #111622;
+            --bg-card-hover: #171e2e;
+            --primary: #e50914; /* قرمز گیمینگ */
+            --accent: #f5b301;  /* طلایی لوگوی لیون ادیت */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --glass: rgba(11, 15, 25, 0.85);
+            --radius: 14px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'eFootball', 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(229, 9, 20, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(245, 179, 1, 0.07) 0%, transparent 40%);
+        }
+
+        /* اسکرول بار سفارشی */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: #263147; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        a { text-decoration: none; color: inherit; }
+        button { cursor: pointer; border: none; outline: none; background: none; color: inherit; }
+
+        /* هدر اصلی */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 75px;
+            background: var(--glass);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            z-index: 1000;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .hamburger-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+        .hamburger-btn:hover {
+            border-color: var(--accent);
+            background: rgba(245, 179, 1, 0.1);
+        }
+        .hamburger-btn span {
+            width: 22px;
+            height: 2px;
+            background: var(--text-main);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .brand img {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 15px rgba(245, 179, 1, 0.25);
+        }
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .brand-text span {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-shop {
+            position: relative;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border);
+            padding: 9px 16px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .btn-shop:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, var(--accent), #d98a00);
+            color: #000;
+            padding: 9px 20px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(245, 179, 1, 0.25);
+        }
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 179, 1, 0.45);
+        }
+
+        /* منوی کشویی همبرگری (سمت راست) */
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -340px;
+            width: 320px;
+            max-width: 88vw;
+            height: 100vh;
+            background: #0c101a;
+            border-left: 1px solid var(--border);
+            z-index: 1002;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        .close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        .close-btn:hover { background: var(--primary); }
+
+        /* جستجو در بالای منو */
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .search-box input {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 42px 12px 14px;
+            color: #fff;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .search-box input:focus {
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.08);
+        }
+        .search-box i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent);
+        }
+
+        .nav-item {
+            margin-bottom: 8px;
+        }
+        .nav-link-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid transparent;
+            transition: var(--transition);
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .nav-link-row:hover {
+            background: rgba(245, 179, 1, 0.08);
+            border-color: rgba(245, 179, 1, 0.3);
+            color: var(--accent);
+        }
+        .nav-link-row .title-part {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+        .nav-link-row .arrow-btn {
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+        .nav-link-row .arrow-btn.rotated {
+            transform: rotate(180deg);
+            color: var(--accent);
+        }
+
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            padding-right: 18px;
+            border-right: 2px solid rgba(245, 179, 1, 0.25);
+            margin-right: 14px;
+        }
+        .submenu.open {
+            max-height: 400px;
+            margin-top: 6px;
+            margin-bottom: 6px;
+        }
+        .submenu a {
+            display: block;
+            padding: 9px 12px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            border-radius: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .submenu a:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.05);
+            padding-right: 18px;
+        }
+
+        /* محتوای اصلی */
+        main {
+            padding-top: 95px;
+            min-height: 85vh;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding-left: 5%;
+            padding-right: 5%;
+            padding-bottom: 60px;
+        }
+
+        /* بنر Hero صفحه اصلی */
+        .hero {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(120deg, rgba(17,22,34,0.95) 35%, rgba(229,9,20,0.25) 100%),
+                        url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1600&auto=format&fit=crop') center/cover;
+            border: 1px solid var(--border);
+            padding: 60px 45px;
+            margin-bottom: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .hero-content { max-width: 650px; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(245, 179, 1, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(245, 179, 1, 0.4);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        .hero h2 {
+            font-size: 2.6rem;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 15px;
+        }
+        .hero h2 span { color: var(--accent); }
+        .hero p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(229, 9, 20, 0.35);
+        }
+        .btn-primary:hover {
+            background: #ff1e29;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .hero-logo-box img {
+            width: 210px;
+            height: 210px;
+            border-radius: 24px;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 40px rgba(245, 179, 1, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* عناوین بخش‌ها */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .section-header h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header h3::before {
+            content: '';
+            width: 5px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* گرید کارت‌های محصولات و آموزش‌ها */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 45px;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(245, 179, 1, 0.45);
+            background: var(--bg-card-hover);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+        }
+        .card-img {
+            position: relative;
+            height: 185px;
+            overflow: hidden;
+        }
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .card:hover .card-img img { transform: scale(1.07); }
+        .card-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(7, 9, 14, 0.85);
+            color: var(--accent);
+            border: 1px solid rgba(245, 179, 1, 0.4);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+        .card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .card-cat {
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .card-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .card-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            flex: 1;
+        }
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .price {
+            font-weight: 900;
+            color: var(--accent);
+            font-size: 1rem;
+        }
+        .btn-mini {
+            background: rgba(255,255,255,0.08);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        .card:hover .btn-mini {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* صفحه جزئیات محصول */
+        .detail-view {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 35px;
+        }
+        .detail-gallery img.main-img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+        .detail-info h2 { font-size: 1.85rem; margin-bottom: 12px; }
+        .detail-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+        .detail-price {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        .detail-features {
+            list-style: none;
+            margin: 20px 0 30px;
+        }
+        .detail-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e2e8f0;
+        }
+        .detail-features li i { color: #22c55e; }
+
+        /* صفحه کانال‌های ما */
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 24px;
+        }
+        .channel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .channel-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+        }
+        .channel-icon {
+            width: 78px;
+            height: 78px;
+            border-radius: 20px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3rem;
+            color: #fff;
+        }
+        .ch-rubika { background: linear-gradient(135deg, #2ecc71, #16a085); }
+        .ch-telegram { background: linear-gradient(135deg, #29b6f6, #0288d1); }
+        .ch-aparat { background: linear-gradient(135deg, #ed145b, #b0003a); }
+        .ch-youtube { background: linear-gradient(135deg, #ff0000, #b30000); }
+
+        /* صفحه درباره ما */
+        .about-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 45px;
+            text-align: center;
+        }
+        .about-box img {
+            width: 130px;
+            height: 130px;
+            border-radius: 24px;
+            border: 3px solid var(--accent);
+            margin-bottom: 20px;
+        }
+        .about-box h2 { font-size: 2.1rem; color: var(--accent); margin-bottom: 18px; }
+        .about-box p {
+            max-width: 800px;
+            margin: 0 auto 18px;
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            line-height: 2;
+        }
+
+        /* مودال ثبت نام (Sign Up) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal {
+            background: #0f1420;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 440px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+            transform: scale(0.92);
+            transition: var(--transition);
+        }
+        .modal-overlay.active .modal { transform: scale(1); }
+        .modal-tabs {
+            display: flex;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 4px;
+            margin: 18px 0 20px;
+        }
+        .modal-tab {
+            flex: 1;
+            padding: 9px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .modal-tab.active {
+            background: var(--accent);
+            color: #000;
+        }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+        .form-group input {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        .form-group input:focus { border-color: var(--accent); }
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 38%;
+            height: 1px;
+            background: var(--border);
+        }
+        .divider::before { right: 0; }
+        .divider::after { left: 0; }
+        .btn-google {
+            width: 100%;
+            background: #fff;
+            color: #111;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        .btn-google:hover { background: #e2e8f0; }
+
+        /* سبد خرید کشویی (سمت چپ) */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            left: -380px;
+            width: 360px;
+            max-width: 90vw;
+            height: 100vh;
+            background: #0c101a;
+            border-right: 1px solid var(--border);
+            z-index: 1500;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            padding: 22px;
+        }
+        .cart-drawer.active { left: 0; }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin: 18px 0;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.03);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+        }
+        .cart-item img {
+            width: 58px;
+            height: 58px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .cart-item-info { flex: 1; }
+        .cart-item-title { font-size: 0.85rem; font-weight: 700; }
+        .cart-item-price { font-size: 0.82rem; color: var(--accent); font-weight: 800; }
+        .cart-remove { color: var(--primary); font-size: 1rem; padding: 5px; }
+        .cart-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+        }
+
+        /* فوتر */
+        footer {
+            background: #05070b;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 28px 5%;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        footer span { color: var(--accent); font-weight: 700; }
+
+        /* ریسپانسیو موبایل */
+        @media (max-width: 850px) {
+            .hero { flex-direction: column; text-align: center; padding: 40px 25px; }
+            .hero-actions { justify-content: center; }
+            .hero h2 { font-size: 1.9rem; }
+            .hero-logo-box img { width: 150px; height: 150px; }
+            .detail-view { grid-template-columns: 1fr; }
+            .btn-shop span.shop-txt { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هدر -->
+    <header>
+        <div class="header-right">
+            <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="منو">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="brand" onclick="navigate('home')">
+                <img src="liooneditlogo.png" alt="Lioon Edit Logo" onerror="this.src='https://via.placeholder.com/80/f5b301/000000?text=LE'">
+                <div class="brand-text">
+                    <h1>لیون ادیت</h1>
+                    <span>LIOON EDIT</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-left">
+            <button class="btn-shop" onclick="toggleCart()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="shop-txt">فروشگاه</span>
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+            <button class="btn-signup" onclick="openSignupModal()">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Sign Up</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- اوورلی و منوی همبرگری -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeAllDrawers()"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <strong style="color: var(--accent); font-size: 1.1rem;">منوی دسترسی سریع</strong>
+            <button class="close-btn" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- گزینه جستجو در بالاترین بخش -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="جست‌وجوی بازی، آموزش یا ابزار..." oninput="handleSearch(this.value)">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <nav>
+            <!-- گزینه اول: ویرایش بازی‌ها -->
+            <div class="nav-item">
+                <div class="nav-link-row">
+                    <div class="title-part" onclick="navigate('tutorials', 'all')">
+                        <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent);"></i>
+                        <span>ویرایش بازی ها</span>
+                    </div>
+                    <button class="arrow-btn" onclick="toggleSubmenu('sub-edit', this)">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div class="submenu" id="sub-edit">
+                    <a onclick="navigate('tutorials', 'pes-psp')">pes psp</a>
+                    <a onclick="navigate('tutorials', 'fifa-street')">fifa street</a>
+                    <a onclick="navigate('tutorials', 'pro-league-soccer')">pro league soccer</a>
+                    <a onclick="navigate('tutorials', 'fts')">FTS</a>
+                    <a onclick="navigate('tutorials', 'fifa-16-mobile')">Fifa 16 Mobile</a>
+                </div>
+            </div>
+
+            <!-- گزینه دوم: بازی‌ها -->
+            <div class="nav-item">
+                <div class="nav-link-row">
+                    <div class="title-part" onclick="navigate('games', 'all')">
+                        <i class="fa-solid fa-gamepad" style="color: var(--primary);"></i>
+                        <span>بازی ها</span>
+                    </div>
+                    <button class="arrow-btn" onclick="toggleSubmenu('sub-games', this)">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div class="submenu" id="sub-games">
+                    <a onclick="navigate('games', 'pes-psp')">pes psp</a>
+                    <a onclick="navigate('games', 'fifa-street')">fifa street</a>
+                    <a onclick="navigate('games', 'pro-league-soccer')">pro league soccer</a>
+                    <a onclick="navigate('games', 'fts')">FTS</a>
+                    <a onclick="navigate('games', 'fifa-16-mobile')">Fifa 16 Mobile</a>
+                </div>
+            </div>
+
+            <!-- گزینه سوم: برنامه‌ها -->
+            <div class="nav-item">
+                <div class="nav-link-row" onclick="navigate('apps')">
+                    <div class="title-part">
+                        <i class="fa-solid fa-cubes" style="color: #38bdf8;"></i>
+                        <span>برنامه ها</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- گزینه چهارم: کانال‌های ما -->
+            <div class="nav-item">
+                <div class="nav-link-row" onclick="navigate('channels')">
+                    <div class="title-part">
+                        <i class="fa-solid fa-share-nodes" style="color: #22c55e;"></i>
+                        <span>کانال های ما</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- گزینه پنجم: درباره ما -->
+            <div class="nav-item">
+                <div class="nav-link-row" onclick="navigate('about')">
+                    <div class="title-part">
+                        <i class="fa-solid fa-circle-info" style="color: #a855f7;"></i>
+                        <span>درباره ما</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- پنل کشویی سبد خرید / فروشگاه -->
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="sidebar-header">
+            <strong style="color: var(--accent); font-size: 1.1rem;"><i class="fa-solid fa-bag-shopping"></i> فروشگاه / سبد خرید</strong>
+            <button class="close-btn" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItemsList">
+            <p style="color: var(--text-muted); text-align: center; margin-top: 40px;">سبد خرید شما خالی است.</p>
+        </div>
+        <div class="cart-footer">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: 800;">
+                <span>جمع کل:</span>
+                <span style="color: var(--accent);" id="cartTotal">0 تومان</span>
+            </div>
+            <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="alert('سفارش شما با موفقیت ثبت شد! به زودی به درگاه یا لینک دانلود منتقل می‌شوید.')">
+                <i class="fa-solid fa-check-double"></i> تکمیل خرید و دریافت
+            </button>
+        </div>
+    </aside>
+
+    <!-- مودال ثبت نام (Sign Up) -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal">
+            <button class="close-btn" style="position: absolute; top: 18px; left: 18px;" onclick="closeSignupModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 style="font-size: 1.4rem; color: var(--accent);">عضویت در لیون ادیت</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">برای دسترسی به دانلودها و فروشگاه ثبت‌نام کنید.</p>
+
+            <div class="modal-tabs">
+                <button class="modal-tab active" onclick="switchAuthTab('phone', this)">شماره موبایل</button>
+                <button class="modal-tab" onclick="switchAuthTab('email', this)">ایمیل</button>
+            </div>
+
+            <form onsubmit="handleSignupSubmit(event)">
+                <div class="form-group" id="authInputGroup">
+                    <label>شماره موبایل</label>
+                    <input type="tel" id="authInput" placeholder="09123456789" required>
+                </div>
+                <div class="form-group">
+                    <label>رمز عبور</label>
+                    <input type="password" placeholder="حداقل ۶ کاراکتر" required>
+                </div>
+                <button type="submit" class="btn-signup" style="width: 100%; justify-content: center; padding: 12px;">
+                    ثبت‌نام و ورود
+                </button>
+            </form>
+
+            <div class="divider">یا ورود سریع با</div>
+
+            <button class="btn-google" onclick="alert('در حال اتصال به حساب گوگل شما...')">
+                <i class="fa-brands fa-google" style="color: #ea4335; font-size: 1.2rem;"></i>
+                استفاده از حساب گوگل
+            </button>
+        </div>
+    </div>
+
+    <!-- محتوای متغیر صفحات -->
+    <main id="app"></main>
+
+    <footer>
+        تمامی حقوق مادی و معنوی برای <span>لیون ادیت | Lioon Edit</span> محفوظ است © 2026
+    </footer>
+
+    <script>
+        // دیتابیس کامل محصولات، آموزش‌ها و بازی‌ها
+        const database = [
+            // آموزش‌های ویرایش بازی‌ها
+            {
+                id: 't1',
+                type: 'tutorials',
+                category: 'pes-psp',
+                catName: 'PES PSP',
+                title: 'آموزش حرفه‌ای ساخت کیت و لباس فصل جدید PES PSP',
+                price: 49000,
+                image: 'https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=800&auto=format&fit=crop',
+                desc: 'صفر تا صد طراحی کیت با فتوشاپ و پیکس‌آرت و جایگزینی دقیق داخل فایل‌های ISO بازی بدون کرش.',
+                features: ['پشتیبانی از تمامی پچ‌های 2025 و 2026', 'آموزش تنظیم تکسچر و شماره لباس', 'به همراه قالب خام کیت']
+            },
+            {
+                id: 't2',
+                type: 'tutorials',
+                category: 'pes-psp',
+                catName: 'PES PSP',
+                title: 'آموزش ساخت و وارد کردن فیس و موی بازیکنان',
+                price: 59000,
+                image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=800&auto=format&fit=crop',
+                desc: 'آموزش کامل ساخت فیس‌های سه‌بعدی باکیفیت بالا و مپ کردن روی بازیکنان PES PSP.',
+                features: ['کیفیت بافت HD', 'بدون افت فریم در شبیه‌ساز PPSSPP', 'معرفی ابزارهای تخصصی']
+            },
+            {
+                id: 't3',
+                type: 'tutorials',
+                category: 'fifa-street',
+                catName: 'FIFA Street',
+                title: 'آموزش ادیت زمین‌ها و گرافیک FIFA Street',
+                price: 39000,
+                image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=800&auto=format&fit=crop',
+                desc: 'تغییر نورپردازی، تابلوهای تبلیغاتی و زمین‌های خیابانی فیفا استریت با کیفیت بالا.',
+                features: ['شامل فایل‌های تکسچر آماده', 'روش نصب ساده روی اندروید']
+            },
+            {
+                id: 't4',
+                type: 'tutorials',
+                category: 'pro-league-soccer',
+                catName: 'Pro League Soccer',
+                title: 'آموزش آپدیت نقل‌وانتقالات و لوگو در PLS',
+                price: 29000,
+                image: 'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?q=80&w=800&auto=format&fit=crop',
+                desc: 'تغییر نام تیم‌ها، اضافه کردن لیگ برتر ایران و لینک کیت‌های فصل جدید در Pro League Soccer.',
+                features: ['لینک مستقیم کیت تیم‌های ایرانی و اروپایی', 'آموزش تصویری قدم به قدم']
+            },
+            {
+                id: 't5',
+                type: 'tutorials',
+                category: 'fts',
+                catName: 'FTS',
+                title: 'آموزش ویرایش منو، اسکوربورد و چمن بازی FTS',
+                price: 45000,
+                image: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=800&auto=format&fit=crop',
+                desc: 'تبدیل ظاهر قدیمی FTS به گرافیک مدرن ای‌فوتبال و اف‌سی با پک‌های اختصاصی لیون ادیت.',
+                features: ['چمن سه‌بعدی و واقعی', 'اسکوربورد لیگ قهرمانان اروپا']
+            },
+            {
+                id: 't6',
+                type: 'tutorials',
+                category: 'fifa-16-mobile',
+                catName: 'FIFA 16 Mobile',
+                title: 'آموزش نصب پچ چهره و مود جدید روی Fifa 16 Mobile',
+                price: 65000,
+                image: 'https://images.unsplash.com/photo-1560272564-c83b66b1ad12?q=80&w=800&auto=format&fit=crop',
+                desc: 'نحوه مدیریت فایل‌های Data و OBB و اضافه کردن کیت‌ها و استادیوم‌های جدید بدون لگ.',
+                features: ['سازگار با اندروید 11 تا 15', 'آموزش رفع مشکل صفحه سیاه']
+            },
+
+            // بازی‌ها
+            {
+                id: 'g1',
+                type: 'games',
+                category: 'pes-psp',
+                catName: 'PES PSP',
+                title: 'بازی PES 2026 PSP پچ اختصاصی لیون ادیت (گزارش فارسی)',
+                price: 0,
+                image: 'https://images.unsplash.com/photo-1551958219-acbc608c6377?q=80&w=800&auto=format&fit=crop',
+                desc: 'آخرین نقل‌وانتقالات، کیت‌های فصل جدید، فیس‌های فوق‌العاده واقعی و منوی کاملاً اختصاصی.',
+                features: ['حجم کم و بهینه شده', 'گزارشگر فارسی و انگلیسی', 'دوربین PS5']
+            },
+            {
+                id: 'g2',
+                type: 'games',
+                category: 'fifa-street',
+                catName: 'FIFA Street',
+                title: 'بازی FIFA Street 2 Remastered اندروید (ادیت شده)',
+                price: 0,
+                image: 'https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?q=80&w=800&auto=format&fit=crop',
+                desc: 'نوستالژی فوتبال خیابانی با تکسچرهای HD و ستارگان فعلی دنیای فوتبال.',
+                features: ['اجرای روان روی تمامی گوشی‌ها', 'حجم بسیار مناسب']
+            },
+            {
+                id: 'g3',
+                type: 'games',
+                category: 'pro-league-soccer',
+                catName: 'Pro League Soccer',
+                title: 'نسخه مود شده Pro League Soccer + لیگ ایران',
+                price: 0,
+                image: 'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?q=80&w=800&auto=format&fit=crop',
+                desc: 'نسخه بدون تبلیغات همراه با تیم‌های لیگ برتر ایران، پرسپولیس، استقلال و تراکتور.',
+                features: ['آپدیت کامل ترکیب‌ها', 'کیت‌های اصلی']
+            },
+            {
+                id: 'g4',
+                type: 'games',
+                category: 'fts',
+                catName: 'FTS',
+                title: 'بازی FTS 26 گرافیک eFootball آفلاین',
+                price: 35000,
+                image: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=800&auto=format&fit=crop',
+                desc: 'مود کامل و آفلاین FTS با تم ای‌فوتبال، چمن واقعی و لیگ‌های معتبر اروپایی.',
+                features: ['کاملاً آفلاین', 'بخش مربی‌گری و لیگ قهرمانان']
+            },
+            {
+                id: 'g5',
+                type: 'games',
+                category: 'fifa-16-mobile',
+                catName: 'FIFA 16 Mobile',
+                title: 'بازی FIFA 16 Mobile Offline مود FC 26',
+                price: 75000,
+                image: 'https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?q=80&w=800&auto=format&fit=crop',
+                desc: 'شاهکار گرافیکی فوتبال موبایل با گیم‌پلی روان، چهره بازیکنان واقعی و گزارشگری زنده.',
+                features: ['فول دیتا و آفلاین', 'بهترین گرافیک در بین بازی‌های موبایل']
+            },
+
+            // برنامه‌ها
+            {
+                id: 'a1',
+                type: 'apps',
+                category: 'tools',
+                catName: 'برنامه اختصاصی',
+                title: 'پلاگین اختصاصی لیون ادیت (Lioon Edit Plugin v3)',
+                price: 25000,
+                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop',
+                desc: 'ابزار ضروری تیم لیون ادیت برای مدیریت سریع پچ‌ها، رفع لگ و تزریق تکسچرهای HD.',
+                features: ['سرعت بسیار بالا', 'رابط کاربری ساده و فارسی']
+            },
+            {
+                id: 'a2',
+                type: 'apps',
+                category: 'tools',
+                catName: 'ابزار فایل',
+                title: 'برنامه ZArchiver Pro نسخه بدون تبلیغات',
+                price: 0,
+                image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=800&auto=format&fit=crop',
+                desc: 'بهترین برنامه برای استخراج و ویرایش فایل‌های ZIP, RAR, 7Z و دسترسی به پوشه Android/Data.',
+                features: ['پشتیبانی از تمامی فرمت‌های فشرده', 'کاملاً رایگان']
+            },
+            {
+                id: 'a3',
+                type: 'apps',
+                category: 'tools',
+                catName: 'شبیه‌ساز',
+                title: 'شبیه‌ساز PPSSPP Gold آخرین نسخه بهینه',
+                price: 0,
+                image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop',
+                desc: 'اجرای روان و ۶۰ فریم بازی‌های PSP با قابلیت نصب پچ و تکسچرهای اختصاصی.',
+                features: ['نسخه طلایی و کامل', 'تنظیمات آماده برای گوشی‌های ضعیف']
+            }
+        ];
+
+        let cart = [];
+
+        // کنترل منوها و مودال‌ها
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+        function toggleCart() {
+            document.getElementById('cartDrawer').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+        function closeAllDrawers() {
+            document.getElementById('sidebar').classList.remove('active');
+            document.getElementById('cartDrawer').classList.remove('active');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        }
+        function toggleSubmenu(id, btn) {
+            document.getElementById(id).classList.toggle('open');
+            btn.classList.toggle('rotated');
+        }
+        function openSignupModal() {
+            document.getElementById('signupModal').classList.add('active');
+        }
+        function closeSignupModal() {
+            document.getElementById('signupModal').classList.remove('active');
+        }
+        function switchAuthTab(mode, btn) {
+            document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            const inputGroup = document.getElementById('authInputGroup');
+            if (mode === 'phone') {
+                inputGroup.innerHTML = `<label>شماره موبایل</label><input type="tel" placeholder="09123456789" required>`;
+            } else {
+                inputGroup.innerHTML = `<label>ایمیل</label><input type="email" placeholder="example@gmail.com" required>`;
+            }
+        }
+        function handleSignupSubmit(e) {
+            e.preventDefault();
+            alert('ثبت‌نام شما در لیون ادیت با موفقیت انجام شد! خوش آمدید.');
+            closeSignupModal();
+        }
+
+        // ساخت HTML یک کارت
+        function createCardHTML(item) {
+            const priceText = item.price === 0 ? 'رایگان' : `${item.price.toLocaleString('fa-IR')} تومان`;
+            return `
+                <article class="card" onclick="openDetail('${item.id}')">
+                    <div class="card-img">
+                        <span class="card-tag">${item.catName}</span>
+                        <img src="${item.image}" alt="${item.title}">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-cat">${item.type === 'tutorials' ? 'آموزش ویرایش' : item.type === 'games' ? 'دانلود بازی' : 'برنامه و ابزار'}</div>
+                        <h4 class="card-title">${item.title}</h4>
+                        <p class="card-desc">${item.desc}</p>
+                        <div class="card-footer">
+                            <span class="price">${priceText}</span>
+                            <span class="btn-mini">مشاهده <i class="fa-solid fa-arrow-left"></i></span>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // مسیریابی بین صفحات
+        function navigate(page, category = 'all') {
+            closeAllDrawers();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const app = document.getElementById('app');
+
+            if (page === 'home') {
+                const tutorials = database.filter(i => i.type === 'tutorials').slice(0, 3);
+                const games = database.filter(i => i.type === 'games').slice(0, 3);
+                app.innerHTML = `
+                    <section class="hero">
+                        <div class="hero-content">
+                            <div class="hero-badge"><i class="fa-solid fa-bolt"></i> دنیای حرفه‌ای مادینگ و ادیت فوتبال</div>
+                            <h2>به <span>لیون ادیت</span> خوش آمدید</h2>
+                            <p>مرجع تخصصی آموزش ساخت کیت و فیس، دانلود جدیدترین پچ‌های PES PSP، FIFA Street، Pro League Soccer، FTS و Fifa 16 Mobile همراه با ابزارهای اختصاصی.</p>
+                            <div class="hero-actions">
+                                <button class="btn-primary" onclick="navigate('tutorials', 'all')">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> آموزش‌های ویرایش
+                                </button>
+                                <button class="btn-outline" onclick="navigate('games', 'all')">
+                                    <i class="fa-solid fa-gamepad"></i> آرشیو بازی‌ها
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-logo-box">
+                            <img src="liooneditlogo.png" alt="Lioon Edit" onerror="this.src='https://via.placeholder.com/210/f5b301/000000?text=LIOON+EDIT'">
+                        </div>
+                    </section>
+
+                    <div class="section-header">
+                        <h3>جدیدترین آموزش‌های ویرایش بازی</h3>
+                        <button class="btn-mini" onclick="navigate('tutorials', 'all')">مشاهده همه</button>
+                    </div>
+                    <div class="grid">${tutorials.map(createCardHTML).join('')}</div>
+
+                    <div class="section-header">
+                        <h3>محبوب‌ترین بازی‌های مود شده</h3>
+                        <button class="btn-mini" onclick="navigate('games', 'all')">مشاهده همه</button>
+                    </div>
+                    <div class="grid">${games.map(createCardHTML).join('')}</div>
+                `;
+            } 
+            else if (page === 'tutorials' || page === 'games') {
+                const titleMap = {
+                    'pes-psp': 'PES PSP',
+                    'fifa-street': 'FIFA Street',
+                    'pro-league-soccer': 'Pro League Soccer',
+                    'fts': 'FTS',
+                    'fifa-16-mobile': 'FIFA 16 Mobile',
+                    'all': page === 'tutorials' ? 'همه آموزش‌های ویرایش بازی‌ها' : 'همه بازی‌ها'
+                };
+                const items = database.filter(i => i.type === page && (category === 'all' || i.category === category));
+                app.innerHTML = `
+                    <div class="section-header">
+                        <h3>${page === 'tutorials' ? 'آموزش ویرایش:' : 'بازی‌های:'} ${titleMap[category]}</h3>
+                    </div>
+                    <div class="grid">
+                        ${items.length ? items.map(createCardHTML).join('') : '<p style="color: var(--text-muted);">موردی در این دسته‌بندی یافت نشد.</p>'}
+                    </div>
+                `;
+            }
+            else if (page === 'apps') {
+                const items = database.filter(i => i.type === 'apps');
+                app.innerHTML = `
+                    <div class="section-header">
+                        <h3>برنامه‌ها و ابزارهای مورد نیاز</h3>
+                    </div>
+                    <div class="grid">${items.map(createCardHTML).join('')}</div>
+                `;
+            }
+            else if (page === 'channels') {
+                app.innerHTML = `
+                    <div class="section-header">
+                        <h3>کانال‌های رسمی لیون ادیت</h3>
+                    </div>
+                    <div class="channels-grid">
+                        <a href="https://rubika.ir/lioonedit" target="_blank" class="channel-card">
+                            <div class="channel-icon ch-rubika"><i class="fa-solid fa-paper-plane"></i></div>
+                            <h4>کانال روبیکا</h4>
+                            <p style="color: var(--accent); font-size: 0.9rem; margin-top: 8px; direction: ltr;">rubika.ir/lioonedit</p>
+                        </a>
+                        <a href="#" class="channel-card">
+                            <div class="channel-icon ch-telegram"><i class="fa-brands fa-telegram"></i></div>
+                            <h4>کانال تلگرام</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">آخرین آپدیت‌ها و فایل‌ها</p>
+                        </a>
+                        <a href="#" class="channel-card">
+                            <div class="channel-icon ch-aparat"><i class="fa-solid fa-film"></i></div>
+                            <h4>کانال آپارات</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">ویدیوهای آموزش ادیت</p>
+                        </a>
+                        <a href="#" class="channel-card">
+                            <div class="channel-icon ch-youtube"><i class="fa-brands fa-youtube"></i></div>
+                            <h4>کانال یوتیوب</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">تریلرها و گیم‌پلی</p>
+                        </a>
+                    </div>
+                `;
+            }
+            else if (page === 'about') {
+                app.innerHTML = `
+                    <div class="about-box">
+                        <img src="liooneditlogo.png" alt="Lioon Edit" onerror="this.src='https://via.placeholder.com/130/f5b301/000000?text=LE'">
+                        <h2>درباره لیون ادیت | Lioon Edit</h2>
+                        <p>
+                            ما در <strong>لیون ادیت</strong> با یک هدف بزرگ کارمان را شروع کردیم: آوردن هیجان، گرافیک و کیفیت واقعی فوتبال به دنیای بازی‌های موبایل و شبیه‌سازها!
+                            تیم ما متشکل از ادیتورهای عاشق فوتبال است که با طراحی کیت‌های دقیق، فیس‌های واقعی، اسکوربوردهای اختصاصی و بهینه‌سازی بازی‌هایی مثل PES PSP، FIFA Street، FTS، Pro League Soccer و FIFA 16 Mobile تلاش می‌کند بهترین تجربه ممکن را برای گیمرهای فارسی‌زبان بسازد.
+                        </p>
+                        <p>
+                            تمام آموزش‌ها و ابزارهایی که در این سایت قرار می‌گیرند بارها تست شده‌اند تا شما بتوانید بدون دردسر، خودتان تبدیل به یک ادیتور حرفه‌ای شوید. قدرت، سرعت و کیفیت امضای کار ماست — درست مثل یک شیر!
+                        </p>
+                        <div style="margin-top: 25px;">
+                            <a href="https://rubika.ir/lioonedit" target="_blank" class="btn-primary">
+                                <i class="fa-solid fa-paper-plane"></i> عضویت در کانال روبیکای ما
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // صفحه جزئیات محصول
+        function openDetail(id) {
+            const item = database.find(i => i.id === id);
+            if (!item) return;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const priceText = item.price === 0 ? 'رایگان' : `${item.price.toLocaleString('fa-IR')} تومان`;
+            
+            document.getElementById('app').innerHTML = `
+                <button class="btn-outline" style="margin-bottom: 20px; padding: 8px 16px;" onclick="navigate('home')">
+                    <i class="fa-solid fa-arrow-right"></i> بازگشت
+                </button>
+                <div class="detail-view">
+                    <div class="detail-gallery">
+                        <img src="${item.image}" class="main-img" alt="${item.title}">
+                    </div>
+                    <div class="detail-info">
+                        <span class="hero-badge">${item.catName}</span>
+                        <h2>${item.title}</h2>
+                        <div class="detail-meta">
+                            <span><i class="fa-solid fa-check-circle" style="color: #22c55e;"></i> تایید شده توسط لیون ادیت</span>
+                            <span><i class="fa-solid fa-download"></i> آماده دریافت</span>
+                        </div>
+                        <p style="color: #cbd5e1; margin-bottom: 18px;">${item.desc}</p>
+                        <ul class="detail-features">
+                            ${item.features.map(f => `<li><i class="fa-solid fa-circle-check"></i> ${f}</li>`).join('')}
+                        </ul>
+                        <div class="detail-price">${priceText}</div>
+                        <button class="btn-primary" style="width: 100%; justify-content: center; font-size: 1.05rem;" onclick="addToCart('${item.id}')">
+                            <i class="fa-solid fa-cart-plus"></i> افزودن به فروشگاه
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // جستجوی زنده از داخل منو
+        function handleSearch(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                navigate('home');
+                return;
+            }
+            const results = database.filter(item =>
+                item.title.toLowerCase().includes(q) ||
+                item.catName.toLowerCase().includes(q) ||
+                item.desc.toLowerCase().includes(q)
+            );
+            document.getElementById('app').innerHTML = `
+                <div class="section-header">
+                    <h3>نتایج جست‌وجو برای: "${query}"</h3>
+                </div>
+                <div class="grid">
+                    ${results.length ? results.map(createCardHTML).join('') : '<p style="color: var(--text-muted);">هیچ محصول یا آموزشی با این نام پیدا نشد.</p>'}
+                </div>
+            `;
+        }
+
+        // مدیریت فروشگاه (سبد خرید)
+        function addToCart(id) {
+            const item = database.find(i => i.id === id);
+            if (!item) return;
+            cart.push(item);
+            updateCartUI();
+            toggleCart();
+        }
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+        function updateCartUI() {
+            document.getElementById('cartCount').textContent = cart.length;
+            const list = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                list.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 40px;">سبد خرید شما خالی است.</p>`;
+                totalEl.textContent = '0 تومان';
+                return;
+            }
+
+            let total = 0;
+            list.innerHTML = cart.map((item, idx) => {
+                total += item.price;
+                const priceText = item.price === 0 ? 'رایگان' : `${item.price.toLocaleString('fa-IR')} تومان`;
+                return `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.title}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-price">${priceText}</div>
+                        </div>
+                        <button class="cart-remove" onclick="removeFromCart(${idx})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = total === 0 ? 'رایگان' : `${total.toLocaleString('fa-IR')} تومان`;
+        }
+
+        // لود اولیه صفحه اصلی
+        navigate('home');
+    </script>
+</body>
+</html>
